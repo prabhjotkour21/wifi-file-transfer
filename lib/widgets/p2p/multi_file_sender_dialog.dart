@@ -55,7 +55,6 @@ class _MultiFileSenderDialogState extends State<MultiFileSenderDialog>
   Future<void> _cleanupFilePickerCache() async {
     try {
       // Clear file picker cache to free temporary files
-      await FilePicker.platform.clearTemporaryFiles();
 
       // Clear our tracked results
       _filePickerResults.clear();
@@ -336,7 +335,7 @@ class _MultiFileSenderDialogState extends State<MultiFileSenderDialog>
         _isLoading = true;
       });
 
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         allowMultiple: true,
         type: FileType.any,
       );

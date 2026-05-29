@@ -5,8 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:isar/isar.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:p2lantransfer/controllers/p2p_controller.dart';
 import 'package:p2lantransfer/l10n/app_localizations.dart';
 import 'package:p2lantransfer/layouts/two_panels_layout.dart';
@@ -811,11 +810,10 @@ class _P2LanChatDetailScreenState extends State<P2LanChatDetailScreen>
           delay: const Duration(seconds: 2),
           task: () async {
             // Update the message to ensure it has the latest syncId
-            msg = widget.chat.messages
-                    .filter()
-                    .syncIdEqualTo(msg.syncId)
-                    .findFirstSync() ??
-                msg;
+            final updatedMsg = widget.chat.messages
+                    .where((m) => m.syncId == msg.syncId)
+                    .firstOrNull;
+            msg = updatedMsg ?? msg;
             // Check if the message has a valid file path
             if (msg.filePath != null && msg.filePath!.isNotEmpty) {
               final file = File(msg.filePath!);
@@ -1866,7 +1864,7 @@ class _P2LanChatDetailScreenState extends State<P2LanChatDetailScreen>
       onPressed: isEnable
           ? () async {
               final result =
-                  await FilePicker.platform.pickFiles(allowMultiple: true);
+                  await FilePicker.pickFiles(allowMultiple: true);
               if (result != null && result.files.isNotEmpty) {
                 setState(() {
                   _selectedFiles.addAll(
@@ -1884,7 +1882,7 @@ class _P2LanChatDetailScreenState extends State<P2LanChatDetailScreen>
       tooltip: _loc.attachMedia,
       onPressed: isEnable
           ? () async {
-              final result = await FilePicker.platform.pickFiles(
+              final result = await FilePicker.pickFiles(
                 allowMultiple: true,
                 type: FileType.custom,
                 allowedExtensions: [
@@ -2078,11 +2076,11 @@ class _P2LanChatDetailScreenState extends State<P2LanChatDetailScreen>
             onSettingsChanged: _saveSettings));
   }
 
-  void _checkAndUpdateVisibleMessages(P2PChat chat) {
+  Future<void> _checkAndUpdateVisibleMessages(P2PChat chat) async {
     bool needUpdate = false;
     for (var msg in _visibleMessages) {
       final updatedMsg =
-          chat.messages.filter().idEqualTo(msg.id).findFirstSync();
+          chat.messages.where((m) => m.id == msg.id).firstOrNull;
       if (updatedMsg != null && updatedMsg.filePath != msg.filePath) {
         needUpdate = true;
         break;

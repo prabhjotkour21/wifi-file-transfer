@@ -7,8 +7,8 @@ plugins {
 
 android {
     namespace = "com.p2lantransfer.app"
-    compileSdk = 35
-    ndkVersion = "27.0.12077973"
+    compileSdk = 36
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
@@ -52,7 +52,7 @@ flutter {
 }
 
 dependencies {
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     
     // WorkManager dependency
     implementation("androidx.work:work-runtime-ktx:2.8.1")

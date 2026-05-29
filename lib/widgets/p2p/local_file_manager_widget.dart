@@ -459,7 +459,7 @@ class _LocalFileManagerWidgetState extends State<LocalFileManagerWidget> {
     try {
       final l10n = AppLocalizations.of(context)!;
       // Step 1: Let user pick an initial directory
-      String? destinationDir = await FilePicker.platform.getDirectoryPath(
+      String? destinationDir = await FilePicker.getDirectoryPath(
         dialogTitle: l10n.selectDestinationFolder,
       );
 
@@ -534,8 +534,7 @@ class _LocalFileManagerWidgetState extends State<LocalFileManagerWidget> {
                           subtitle: Text(l10n.tapToSelectAgain),
                           trailing: const Icon(Icons.folder_open),
                           onTap: () async {
-                            final newDir =
-                                await FilePicker.platform.getDirectoryPath(
+                            final newDir = await FilePicker.getDirectoryPath(
                               dialogTitle: l10n.selectDestinationFolder,
                             );
                             if (newDir != null) {

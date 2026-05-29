@@ -7,7 +7,7 @@ import 'package:p2lantransfer/services/app_logger.dart';
 import 'package:p2lantransfer/utils/localization_utils.dart';
 import 'package:p2lantransfer/utils/url_utils.dart';
 import 'package:p2lantransfer/variables.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class ReleaseAsset {

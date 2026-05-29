@@ -18,7 +18,7 @@ List<Map<String, String>> libraryList = [
 
   // UI & File Management
   {
-    'name': 'flutter_markdown',
+    'name': 'flutter_markdown_plus',
     'author': 'Flutter Community',
     'license': 'BSD-3-Clause',
   },

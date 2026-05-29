@@ -130,7 +130,7 @@ class FileDirectoryService {
       logInfo('$_tag: File type: $fileType');
       logInfo('$_tag: Allowed extensions: $allowedExtensions');
 
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         allowMultiple: allowMultiple,
         type: fileType,
         allowedExtensions: allowedExtensions,

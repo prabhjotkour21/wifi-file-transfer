@@ -167,7 +167,7 @@ class P2PNotificationService {
       );
 
       final initialized = await _notifications.initialize(
-        initSettings,
+        settings: initSettings,
         onDidReceiveNotificationResponse: _onNotificationResponse,
         onDidReceiveBackgroundNotificationResponse:
             _onBackgroundNotificationResponse,
@@ -572,10 +572,10 @@ class P2PNotificationService {
     );
 
     await _notifications.show(
-      request.requestId.hashCode,
-      'File Transfer Request',
-      '${request.fromUserName} wants to send you $filesText',
-      const NotificationDetails(
+      id: request.requestId.hashCode,
+      title: 'File Transfer Request',
+      body: '${request.fromUserName} wants to send you $filesText',
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           _fileTransferChannelId,
           'File Transfers',
@@ -654,10 +654,10 @@ class P2PNotificationService {
         'Showing file transfer progress notification: $progress% for ${task.fileName}');
 
     await _notifications.show(
-      task.id.hashCode,
-      '$statusText: $fileName',
-      progressText,
-      NotificationDetails(
+      id: task.id.hashCode,
+      title: '$statusText: $fileName',
+      body: progressText,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _fileTransferChannelId,
           'File Transfers',
@@ -739,19 +739,19 @@ class P2PNotificationService {
         : '$statusText: ${errorMessage ?? 'Unknown error'}';
 
     // Cancel progress notification
-    await _notifications.cancel(task.id.hashCode);
+    await _notifications.cancel(id: task.id.hashCode);
 
     // Cancel status notification as well
-    await _notifications.cancel('${task.id}_status'.hashCode);
+    await _notifications.cancel(id: '${task.id}_status'.hashCode);
 
     logInfo(
         'Cancelled progress and status notifications for completed task: ${task.id}');
 
     await _notifications.show(
-      '${task.id}_complete'.hashCode,
-      title,
-      body,
-      NotificationDetails(
+      id: '${task.id}_complete'.hashCode,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
         android: const AndroidNotificationDetails(
           _fileTransferChannelId,
           'File Transfers',
@@ -793,10 +793,10 @@ class P2PNotificationService {
     );
 
     await _notifications.show(
-      request.id.hashCode,
-      'Pairing Request',
-      '${request.fromUserName} wants to pair with your device',
-      const NotificationDetails(
+      id: request.id.hashCode,
+      title: 'Pairing Request',
+      body: '${request.fromUserName} wants to pair with your device',
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           _pairingChannelId,
           'Device Pairing',
@@ -833,10 +833,10 @@ class P2PNotificationService {
     );
 
     await _notifications.show(
-      '${user.id}_online'.hashCode,
-      'Device Online',
-      '${user.displayName} is now available',
-      const NotificationDetails(
+      id: '${user.id}_online'.hashCode,
+      title: 'Device Online',
+      body: '${user.displayName} is now available',
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           _deviceChannelId,
           'Device Status',
@@ -878,10 +878,10 @@ class P2PNotificationService {
         : 'Ready for connections';
 
     await _notifications.show(
-      _p2lanStatusNotificationId,
-      'P2LAN Active',
-      '$deviceName ($ipAddress) • $statusText',
-      const NotificationDetails(
+      id: _p2lanStatusNotificationId,
+      title: 'P2LAN Active',
+      body: '$deviceName ($ipAddress) • $statusText',
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           _p2lanStatusChannelId,
           'P2LAN Status',
@@ -914,7 +914,7 @@ class P2PNotificationService {
 
   /// Hide P2LAN status notification
   Future<void> hideP2LanStatus() async {
-    await _notifications.cancel(_p2lanStatusNotificationId);
+    await _notifications.cancel(id: _p2lanStatusNotificationId);
     logInfo('Hidden P2LAN status notification');
   }
 
@@ -969,10 +969,10 @@ class P2PNotificationService {
         : task.fileName;
 
     await _notifications.show(
-      '${task.id}_status'.hashCode,
-      '$statusText: $fileName',
-      progressText,
-      NotificationDetails(
+      id: '${task.id}_status'.hashCode,
+      title: '$statusText: $fileName',
+      body: progressText,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           _fileTransferStatusChannelId,
           'File Transfer Status',
@@ -1056,10 +1056,10 @@ class P2PNotificationService {
           'Attempting to show notification with title: "New message from $senderName"');
 
       await _notifications.show(
-        '${chatId}_message'.hashCode,
-        'New message from $senderName',
-        displayMessage,
-        NotificationDetails(
+        id: '${chatId}_message'.hashCode,
+        title: 'New message from $senderName',
+        body: displayMessage,
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             _chatChannelId,
             'Chat Messages',
@@ -1110,7 +1110,7 @@ class P2PNotificationService {
   /// Cancel a generic notification by its ID
   Future<void> cancelNotification(int notificationId) async {
     if (!_isInitialized) return;
-    await _notifications.cancel(notificationId);
+    await _notifications.cancel(id: notificationId);
   }
 
   /// Show test notification (for debugging)
@@ -1122,10 +1122,10 @@ class P2PNotificationService {
 
     try {
       await _notifications.show(
-        999999,
-        'Test Notification',
-        'This is a test notification from P2LAN',
-        const NotificationDetails(
+        id: 999999,
+        title: 'Test Notification',
+        body: 'This is a test notification from P2LAN',
+        notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'test_channel',
             'Test Notifications',
@@ -1177,7 +1177,7 @@ class P2PNotificationService {
   /// Cancel all file transfer progress notifications for a specific task
   Future<void> cancelFileTransferProgress(String taskId) async {
     if (!_isInitialized) return;
-    await _notifications.cancel(taskId.hashCode);
+    await _notifications.cancel(id: taskId.hashCode);
     logInfo('Cancelled file transfer progress notification for task: $taskId');
   }
 
@@ -1186,10 +1186,10 @@ class P2PNotificationService {
     if (!_isInitialized) return;
 
     // Cancel progress notification
-    await _notifications.cancel(taskId.hashCode);
+    await _notifications.cancel(id: taskId.hashCode);
 
     // Cancel status notification
-    await _notifications.cancel('${taskId}_status'.hashCode);
+    await _notifications.cancel(id: '${taskId}_status'.hashCode);
 
     logInfo('Cancelled all file transfer notifications for task: $taskId');
   }
@@ -1224,7 +1224,7 @@ class P2PNotificationService {
   /// Cancel a file transfer status notification by task ID
   Future<void> cancelFileTransferStatus(String taskId) async {
     if (!_isInitialized) return;
-    await _notifications.cancel('${taskId}_status'.hashCode);
+    await _notifications.cancel(id: '${taskId}_status'.hashCode);
     logInfo('Cancelled file transfer status notification for task: $taskId');
   }
 }

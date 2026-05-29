@@ -546,7 +546,6 @@ class P2PTransferService extends ChangeNotifier {
               task.status == DataTransferStatus.pending));
 
       if (!hasActiveOutgoingTransfers && _activeFileTransferBatches.isEmpty) {
-        await FilePicker.platform.clearTemporaryFiles();
         _lastFilePickerCleanup = now;
         logInfo('P2PTransferService: Safely cleaned up file picker cache');
       }

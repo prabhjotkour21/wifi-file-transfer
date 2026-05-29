@@ -276,7 +276,7 @@ class UriUtils {
     }
 
     try {
-      final String? destinationDir = await FilePicker.platform.getDirectoryPath(
+      final String? destinationDir = await FilePicker.getDirectoryPath(
         dialogTitle: isMove ? 'Di chuyển file đến...' : 'Sao chép file đến...',
       );
 

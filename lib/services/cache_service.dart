@@ -294,7 +294,6 @@ class CacheService {
     try {
       final p2pService = P2PServiceManager.instance;
       if (!p2pService.isEnabled) {
-        await FilePicker.platform.clearTemporaryFiles();
         logInfo(
             'CacheService: Cleared file picker temporary files (P2P disabled)');
       } else {

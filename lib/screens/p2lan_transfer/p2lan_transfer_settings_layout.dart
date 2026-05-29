@@ -887,12 +887,12 @@ class _P2LanTransferSettingsLayoutState
       if (Platform.isAndroid) {
         final androidInfo = await DeviceInfoPlugin().androidInfo;
         if (androidInfo.version.sdkInt >= 30) {
-          path = await FilePicker.platform.getDirectoryPath(
+          path = await FilePicker.getDirectoryPath(
             dialogTitle: l10n.selectDownloadFolder,
           );
         } else {
           if (await Permission.storage.request().isGranted) {
-            path = await FilePicker.platform.getDirectoryPath(
+            path = await FilePicker.getDirectoryPath(
               dialogTitle: l10n.selectDownloadFolder,
             );
           } else {
@@ -907,7 +907,7 @@ class _P2LanTransferSettingsLayoutState
           }
         }
       } else {
-        path = await FilePicker.platform.getDirectoryPath(
+        path = await FilePicker.getDirectoryPath(
           dialogTitle: l10n.selectDownloadFolder,
         );
       }

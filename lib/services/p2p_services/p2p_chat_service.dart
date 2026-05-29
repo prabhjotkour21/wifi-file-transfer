@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:isar/isar.dart';
 import 'package:flutter/material.dart';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
@@ -512,7 +512,7 @@ class P2PChatService extends ChangeNotifier {
           await isar.p2PChats.put(chat);
         });
 
-        totalCleaned += expiredMessages.length;
+        totalCleaned += expiredMessages.length.toInt();
         logInfo(
             'Cleaned ${expiredMessages.length} expired messages from chat ${chat.displayName}');
       }
